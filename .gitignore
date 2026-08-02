@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+# ML Model weights (download via ultralytics on first run)
+*.pt
+
+# Database
+*.db
+
+# Environment
+.env
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+pytest_out.txt
+
+# Screenshots
+*.png
+
+# Internal mentor reference docs
+reference/

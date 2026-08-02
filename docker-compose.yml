@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./backend
+    container_name: ml_pipeline_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Live-mount host files allowing python hot-reloading without rebuilding images
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ml_pipeline_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules # Isolate node_modules inside container
+    depends_on:
+      - backend
